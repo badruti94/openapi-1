@@ -1,0 +1,26 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "Order Transaction API",
+        "description": "Dokumentasi API untuk mengelola transaksi pemesanan secara sistematis.",
+        "version": "1.0.0",
+        "contact": {
+            "name": "Backend Engineering Team"
+        }
+    },
+    "servers": [
+        {
+            "url": "http://localhost:3000/api/v1",
+            "description": "Development Server (Lokal)"
+        },
+        {
+            "url": "https://api-dev.domainmu.com/v1",
+            "description": "Staging Server"
+        },
+        {
+            "url": "https://api.domainmu.com/v1",
+            "description": "Production Server"
+        }
+    ],
+    "paths": {}
+}
