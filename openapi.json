@@ -22,9 +22,51 @@
             "description": "Production Server"
         }
     ],
+    "tags": [
+        {
+            "name": "Orders",
+            "description": "Semua endpoint yang berhubungan dengan manajemen transaksi pemesanan barang."
+        },
+        {
+            "name": "System",
+            "description": "Endpoint khusus DevOps untuk mengecek status dan kesehatan server."
+        }
+    ],
     "paths": {
+        "/health": {
+            "get": {
+                "tags": [
+                    "System"
+                ],
+                "summary": "Mengecek status server",
+                "description": "Mengembalikan pesan khusus jika server sedang berjalan normal.",
+                "responses": {
+                    "200": {
+                        "description": "Server dalam keadaan sehat",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "status": {
+                                            "type": "string",
+                                            "example": "OK"
+                                        },
+                                        "uptime": {
+                                            "type": "string",
+                                            "example": "99.9%"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
         "/orders": {
             "post": {
+                "tags": ["Orders"],
                 "summary": "Membuat transaksi pemesanan baru",
                 "description": "Endpoin untuk membuat pemesanan barang. Dilengkapi dengan Idempotency-Key untuk mencegah duplikasi transaksi di sisi backend.",
                 "parameters": [
@@ -76,6 +118,7 @@
                 }
             },
             "get": {
+                "tags": ["Orders"],
                 "summary": "Mengambil daftar pemesanan (dengan filter)",
                 "description": "Endpoint ini menggunakan Query Parameter untuk memfilter data.",
                 "parameters": [
@@ -115,6 +158,7 @@
         },
         "/orders/{orderId}": {
             "get": {
+                "tags": ["Orders"],
                 "summary": "Mengambil detail satu pemesanan",
                 "description": "Endpoint ini menggunakan Path Parameter untuk mencari pesanan spesifik.",
                 "parameters": [
