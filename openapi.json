@@ -66,9 +66,16 @@
         },
         "/orders": {
             "post": {
-                "tags": ["Orders"],
+                "tags": [
+                    "Orders"
+                ],
                 "summary": "Membuat transaksi pemesanan baru",
-                "description": "Endpoin untuk membuat pemesanan barang. Dilengkapi dengan Idempotency-Key untuk mencegah duplikasi transaksi di sisi backend.",
+                "description": "Endpoint untuk membuat pemesanan barang. Dilengkapi dengan Idempotency-Key untuk mencegah duplikasi transaksi di sisi backend.",
+                "security": [
+                    {
+                        "JWTAuth": []
+                    }
+                ],
                 "parameters": [
                     {
                         "$ref": "#/components/parameters/IdempotencyHeader"
@@ -118,9 +125,16 @@
                 }
             },
             "get": {
-                "tags": ["Orders"],
+                "tags": [
+                    "Orders"
+                ],
                 "summary": "Mengambil daftar pemesanan (dengan filter)",
                 "description": "Endpoint ini menggunakan Query Parameter untuk memfilter data.",
+                "security": [
+                    {
+                        "JWTAuth": []
+                    }
+                ],
                 "parameters": [
                     {
                         "$ref": "#/components/parameters/StatusQuery"
@@ -158,9 +172,16 @@
         },
         "/orders/{orderId}": {
             "get": {
-                "tags": ["Orders"],
+                "tags": [
+                    "Orders"
+                ],
                 "summary": "Mengambil detail satu pemesanan",
                 "description": "Endpoint ini menggunakan Path Parameter untuk mencari pesanan spesifik.",
+                "security": [
+                    {
+                        "JWTAuth": []
+                    }
+                ],
                 "parameters": [
                     {
                         "$ref": "#/components/parameters/OrderIdPath"
@@ -202,6 +223,14 @@
         }
     },
     "components": {
+        "securitySchemes": {
+            "JWTAuth": {
+                "type": "http",
+                "scheme": "bearer",
+                "bearerFormat": "JWT",
+                "description": "Masukkan Token JWT Anda untuk mengakses API ini. Format input: [Token_Saja]"
+            }
+        },
         "parameters": {
             "IdempotencyHeader": {
                 "name": "Idempotency-Key",
