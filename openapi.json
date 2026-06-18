@@ -240,7 +240,8 @@
                 "schema": {
                     "type": "string",
                     "format": "uuid"
-                }
+                },
+                "example": "123e4567-e89b-12d3-a456-426614174000"
             },
             "StatusQuery": {
                 "name": "status",
@@ -275,7 +276,8 @@
                 "description": "ID unik transaksi pemesanan.",
                 "schema": {
                     "type": "string"
-                }
+                },
+                "example": "ORD-99999"
             }
         },
         "schemas": {
@@ -315,6 +317,19 @@
                             "$ref": "#/components/schemas/OrderItem"
                         }
                     }
+                },
+                "example": {
+                    "customer_id": "CUST-001",
+                    "items": [
+                        {
+                            "product_id": "PROD-888",
+                            "quantity": 2
+                        },
+                        {
+                            "product_id": "PROD-777",
+                            "quantity": 1
+                        }
+                    ]
                 }
             },
             "OrderResponse": {
@@ -325,39 +340,47 @@
                         "description": "ID transaksi yang berhasil digenerate."
                     },
                     "status": {
-                        "type": "string",
-                        "example": "PENDING_PAYMENT"
+                        "type": "string"
                     },
                     "created_at": {
                         "type": "string",
                         "format": "date-time"
                     }
+                },
+                "example": {
+                    "order_id": "ORD-12345",
+                    "status": "PENDING_PAYMENT",
+                    "created_at": "2026-06-18T12:00:00Z"
                 }
             },
             "ClientErrorResponse": {
                 "type": "object",
                 "properties": {
                     "error_code": {
-                        "type": "string",
-                        "example": "DUPLICATE_TRANSACTION"
+                        "type": "string"
                     },
                     "message": {
-                        "type": "string",
-                        "example": "Transaksi dengan Idempotency-Key ini sudah diproses."
+                        "type": "string"
                     }
+                },
+                "example": {
+                    "error_code": "DUPLICATE_TRANSACTION",
+                    "message": "Transaksi dengan Idempotency-Key ini sudah diproses."
                 }
             },
             "ServerErrorResponse": {
                 "type": "object",
                 "properties": {
                     "error_code": {
-                        "type": "string",
-                        "example": "SERVER_ERROR"
+                        "type": "string"
                     },
                     "message": {
-                        "type": "string",
-                        "example": "Terjadi error pada sistem kami."
+                        "type": "string"
                     }
+                },
+                "example": {
+                    "error_code": "SERVER_ERROR",
+                    "message": "Terjadi error pada sistem kami."
                 }
             }
         }
